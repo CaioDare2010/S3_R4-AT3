@@ -22,7 +22,7 @@ app.get ("adicao/subtracao/divisao/multiplicacao/numUm/numDois", (req, res)=>{
     //multiplicação
      const multiplicacao = a * b;
     res.status(200) .send(`A divisão de ${a} X ${b} = ${multiplicacao}`)
-
+    
 })
 
 
