@@ -1,55 +1,39 @@
-const express = require('express'); 
-const app = express (); 
-
-const PORT = 3000;
-
-app.get("/adicao/:numUm/:numDois", (req, res)=>{
-        const {numUm, numDois} = req.params
-        const a = parseFloat(numUm)
-        const b = parseFloat(numDois)
-        if (isNaN(a) || isNaN(b)){
-            return res.status(400).send("Parâmentros inválidos");
+const express = require('express');
+const app = express();
+const PORT = 8080;
+//Rota / Calculadora
+app.get("/calculadora", (req, res) => {
+    const { operacao, numUm, numDois } = req.query;
+    //converter para números
+    const number1 = parseFloat(numUm);
+    const number2 = parseFloat(numDois);
+    if (isNaN(number1) || isNaN(number2)) {
+        return res.status(400).send("Parâmetros numUm e numDois devem ser numeros.");
     }
-    const soma = a + b;
-    return res.status(200) .send(`A soma de ${a} + ${b} = ${adicao}`)
+    let resultado;
+    switch (operacao) {
+        case "soma":
+            resultado = number1 + number2;
+            break;
+        case "subtracao":
+            resultado = number1 - number2;
+            break;
+        case "multiplicacao":
+            resultado = number1 * number2;
+            break;
+        case "divisao":
+            if (number2 === 0) {
+                return res.status(400).send("Divisão por zero não é permitida.");
+            }
+            resultado = number1 / number2;
+            break;
+        default:
+            return res.status(400).send("Operação inválida. Use soma, subtracao, multiplicacao ou divisao.");
+    }
+    res.send(`O resultado da ${operacao} entre ${number1} e ${number2} é ${resultado}.`);
 });
 
-app.get("subtracao/numUm/numDois", (req, res)=>{
-    const {numUm, numDois} = req.params
-    const a = parseFloat(numUm)
-    const b = parseFloat(numDois)
-    if (isNaN(a) || isNaN(b)){
-        return res.status(400).send("Parâmentros inválidos");
-    }
-    const subtracao = a - b;
-    return res.status(200) .send(`A subtração de ${a} - ${b} = ${subtracao}`)
+//Servidor
+app.listen(PORT, () => {
+    console.log(`Servidor sendo executado na porta http://localhost:${PORT}`);
 });
-
-app.get("divisao/numUm/numDois", (req, res)=>{
-    const {numUm, numDois} = req.params
-    const a = parseFloat(numUm)
-    const b = parseFloat(numDois)
-    if (isNaN(a) || isNaN(b)){
-        return res.status(400).send("Parâmentros inválidos")
-    }
-    const divisao = a / b;
-    return res.status(200) .send(`A divisão de ${a} / ${b} = ${divisao}`)
-});
-
-app.get("multiplicacao/numUm/numDois", (req, res)=>{
-    const {numUm, numDois} = req.params
-    const a = parseFloat(numUm)
-    const b = parseFloat(numDois)
-    if (isNaN(a) || isNaN(b)){
-        return res.status(400) .send("Parâmentros inválidos")
-    }
-    const multiplicacao = a * b;
-    return res.status(200) .send(`A multiplicação de ${a} X ${b} = ${multiplicacao}`)
-})
-
-
-
-app.listen(PORT, ()=>{
-    console.log(`Servidor rodando em http://localhost:${PORT}`);
-});
- 
